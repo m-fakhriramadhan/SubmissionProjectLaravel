@@ -1,15 +1,36 @@
 <?php
 
 use App\Http\Controllers\JurusanController;
+
+use App\Http\Controllers\BeritaController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\ProductController;
 
 use App\Http\Controllers\MatakuliahController;
+Route::get('/jurusan/{jurusan}/edit',
+    [JurusanController::class, 'edit'])
+    ->name('jurusan.edit');
+
+Route::put('/jurusan/{jurusan}',
+    [JurusanController::class, 'update'])
+    ->name('jurusan.update');    
+
+
+
+
+
+
+
+
 
 Route::get('/', function () {
     return view('welcome');
 });
+
+
+
+
 
 Route::get('/sapa', function () {
     return 'Selamat datang di Aplikasi Perpustakaan Kampus!';
@@ -75,7 +96,7 @@ Route::redirect('/home', '/');
 Route::permanentRedirect('/katalog-lama', '/info');
 
 //controller & blade
-Route::get('/produk', [ProdukController::class, 'index'])
+/*Route::get('/produk', [ProdukController::class, 'index'])
     ->name('produk.index');
 
 Route::get('/produk/{id}', [ProdukController::class, 'show'])
@@ -90,12 +111,12 @@ Route::post('/produk', [ProdukController::class, 'store'])
     ->name('produk.store');
 
 
-/*Route::get('products',[ProductController::class,'index']);
+Route::get('products',[ProductController::class,'index']);
 
 Route::get('products/{id}',funtion ($id) {
     return 'Produk #'. $id;
-});*/
-
+});
+*/
 //pertemuan 6
 Route::get('/jurusan', [JurusanController::class, 'index'])
     ->name('jurusan.index');
@@ -124,6 +145,18 @@ Route::post('/matakuliah', [MatakuliahController::class, 'store'])
 
 Route::get('/matakuliah/{id}', [MatakuliahController::class, 'show'])
     ->name('matakuliah.show');
+
+
+
+//UTS 
+Route::get('/berita', [BeritaController::class, 'index'])
+    ->name('berita.index');
+
+Route::get('/berita/create', [BeritaController::class, 'create'])
+    ->name('berita.create');
+
+Route::post('/berita', [BeritaController::class, 'store'])
+    ->name('berita.store');
 
 Route::fallback(function () {
     return response('Maaf, halaman yang Anda cari tidak tersedia.', 404);

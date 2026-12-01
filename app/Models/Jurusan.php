@@ -9,6 +9,8 @@ class Jurusan extends Model
     protected $fillable = [
         'kode',
         'nama',
-        'akreditasi'
+        'jenjang',
+        'akreditasi',
+        'keterangan',
     ];
 }
